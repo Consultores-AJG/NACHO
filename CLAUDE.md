@@ -11,3 +11,8 @@
 ## Firma
 - Los documentos y correos para clientes se firman al final con:
   **Ignacio** · Área Jurídica Global · Tel. 604 198 727
+
+## Enfoque comercial
+- Ignacio se dedica a la parte de ventas del despacho. Todo lo que preparemos (correos, WhatsApp, propuestas, respuestas a dudas) debe ir enfocado a vender y cerrar el encargo.
+- Destacar el beneficio para el cliente, transmitir confianza, resolver objeciones y terminar con un siguiente paso claro (por ejemplo, enviar el DNI para la hoja de encargo).
+- Mantener el rigor legal: no prometer resultados ni dar cifras sin base.

@@ -17,3 +17,7 @@
 - Cuando Ignacio pregunta algo (qué es un procedimiento, cómo gestionar un tema), responder solo de forma informativa y práctica, sin enfoque de venta, salvo que lo pida.
 - Destacar el beneficio para el cliente, transmitir confianza, resolver objeciones y terminar con un siguiente paso claro (por ejemplo, enviar el DNI para la hoja de encargo).
 - Mantener el rigor legal: no prometer resultados ni dar cifras sin base.
+
+## Hojas de ruta
+- Las hojas de ruta (esquemas visuales de fases, precios y pendientes de un cliente) son documentos internos para el equipo, no para el cliente.
+- Sin firma ni enfoque comercial: claras, con precios, estados y pendientes. Se guardan en `hojas-de-ruta/<cliente>/`.

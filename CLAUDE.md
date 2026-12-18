@@ -20,4 +20,6 @@
 
 ## Hojas de ruta
 - Las hojas de ruta (esquemas visuales de fases, precios y pendientes de un cliente) son documentos internos para el equipo, no para el cliente.
-- Sin firma ni enfoque comercial: claras, con precios, estados y pendientes. Se guardan en `hojas-de-ruta/<cliente>/`.
+- Sin enfoque comercial: claras, con precios, estados y pendientes. Llevan la firma de Ignacio al pie y la nota "Documento interno".
+- Siempre en blanco y negro (logo en gris incluido), para poder imprimirlas.
+- Se guardan en `hojas-de-ruta/<cliente>/`.

@@ -82,8 +82,8 @@ footer .int{color:var(--mut);margin-top:6px}
 <script>
 {
 const fases=[
-{n:"Dos concursos de empresa",p:"5.000 € + IVA",s:["ok","Presupuestado"],d:"Concurso de acreedores de las dos sociedades del cliente.",t:"Confirmar si los 5.000 € son por los dos concursos o por cada uno."},
-{n:"Newco patrimonial",p:"4.500 € + IVA",s:["ok","Presupuestada"],d:"En paralelo a los concursos o justo después.",t:"El cliente paga aparte el Impuesto de Transmisiones Patrimoniales (ITP)."},
+{n:"Dos concursos de empresa",p:"5.000 € + IVA",s:["ok","Presupuestado"],d:"Concurso de acreedores de las dos sociedades del cliente.",t:"El precio cubre los dos concursos."},
+{n:"Newco patrimonial",p:"4.500 € + IVA",s:["ok","Presupuestada"],d:"En paralelo a los concursos o justo después.",t:"El ITP lo paga el cliente, aparte de nuestros honorarios."},
 {n:"Oposición a demandas (2 años)",p:"700 € + IVA / demanda",s:["wait","Según lleguen"],d:"Durante los dos años siguientes nos oponemos a cada demanda que le llegue al cliente.",t:"Se factura por demanda: llevar un registro de las que entren."},
 {n:"A los dos años: una de estas dos vías",alt:[
 {n:"Ley de Segunda Oportunidad",p:"3.500 € + IVA",s:["ok","Presupuestada"],d:"Para cancelar las deudas que queden."},
@@ -92,7 +92,7 @@ const fases=[
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const card=f=>`<div class="card"><div class="top"><h2>${esc(f.n)}</h2><span class="price">${esc(f.p)}</span></div><span class="tag ${f.s[0]}">${esc(f.s[1])}</span><p>${esc(f.d)}</p>${f.t?`<div class="todo"><b>Nota:</b> ${esc(f.t)}</div>`:""}</div>`;
 document.getElementById("ruta").innerHTML=fases.map((f,i)=>`<li><div class="dot">${i+1}</div>${f.alt?`<h2 class="fork">${esc(f.n)}</h2><div class="alts">${card(f.alt[0])}<span class="o">o</span>${card(f.alt[1])}</div><div class="todo"><b>Nota:</b> ${esc(f.t)}</div>`:card(f)}</li>`).join("");
-const pend=["Confirmar si los 5.000 € cubren los dos concursos o son por cada uno","Avisar al cliente de que el ITP de la newco patrimonial lo paga él","Registro de demandas recibidas y facturadas a 700 € + IVA","Presupuestar la reestructuración de deuda, si se elige esa vía","Fecha de revisión a los dos años: decidir entre LSO o reestructuración"];
+const pend=["Registro de demandas recibidas y facturadas a 700 € + IVA","Presupuestar la reestructuración de deuda, si se elige esa vía","Fecha de revisión a los dos años: decidir entre LSO o reestructuración"];
 document.getElementById("pend").innerHTML=pend.map(x=>`<li>${esc(x)}</li>`).join("");
 }
 </script>

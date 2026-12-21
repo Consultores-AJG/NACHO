@@ -5,8 +5,11 @@
 - En los correos a clientes que aceptan un presupuesto, pedir el DNI como paso previo a la hoja de encargo.
 
 ## Logo
-- El logo del despacho (Área Jurídica Global) está en `recursos/logo-area-juridica-global.png`.
-- Ponerlo en la cabecera de los documentos que preparemos para clientes (propuestas, presupuestos, etc.).
+- Los logos del despacho (Área Jurídica Global) están en `recursos/logos/`.
+- Logo preferido: el de gris y rojo (`logo-color-horizontal.png`; original vectorial en `logo-vectorial.ai`). Ponerlo en la cabecera de los documentos para clientes (propuestas, presupuestos, etc.).
+- Documentos en blanco y negro o para imprimir (hojas de ruta, carátulas): usar `logo-negro-recortado.png`.
+- Otras versiones: `logo-gris.png`, `logo-blanco.png` (para fondos oscuros), `logo-color-tres-lineas.png` e `icono-a-color.png` (solo la A).
+- No usar `recursos/logo-area-juridica-global.png`: es una versión pequeña y de baja calidad.
 
 ## Firma
 - Los documentos y correos para clientes se firman al final con:

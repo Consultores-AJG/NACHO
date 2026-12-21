@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hoja de ruta concursos y newco</title>
-<meta name="claude:search" content="Hoja de ruta interna del equipo de un despacho jurídico para un cliente: dos concursos de empresa, una sociedad patrimonial, dos años de oposición a demandas y, al final, Ley de Segunda Oportunidad o reestructuración de deuda. Cada fase muestra su precio, su plazo y sus notas, en blanco y negro para imprimir. Es un mapa de pasos vertical, parecido a un plan de proyecto.">
+<meta name="claude:search" content="Hoja de ruta interna del equipo de un despacho jurídico para un cliente: dos concursos de empresa, una sociedad patrimonial, dos años de oposición a demandas y, al final, una de dos vías en paralelo: Ley de Segunda Oportunidad o reestructuración de deuda. Cada fase muestra su precio, su plazo y sus notas, en blanco y negro para imprimir. Es un mapa de pasos vertical, parecido a un plan de proyecto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--line:#cfcfcf;--soft:#f4f4f4}
@@ -40,6 +40,10 @@ h3{font:600 26px/1.1 Spectral,Georgia,serif;margin:0 0 16px}
 .chk{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .chk li{padding:12px 14px 12px 44px;border:1px solid var(--line);border-radius:6px;position:relative}
 .chk li::before{content:"";position:absolute;left:14px;top:15px;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
+.fork{padding-top:10px;margin-bottom:10px}
+.alts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.o{align-self:center;font:600 20px Spectral,Georgia,serif;font-style:italic}
+@media(max-width:600px){.alts{grid-template-columns:minmax(0,1fr)}.o{justify-self:center}}
 footer{font-size:14px;border-top:2px solid var(--ink)}
 footer p{margin:0}
 footer .int{color:var(--mut);margin-top:6px}
@@ -81,11 +85,13 @@ const fases=[
 {n:"Dos concursos de empresa",p:"5.000 € + IVA",s:["ok","Presupuestado"],d:"Concurso de acreedores de las dos sociedades del cliente.",t:"Confirmar si los 5.000 € son por los dos concursos o por cada uno."},
 {n:"Newco patrimonial",p:"4.500 € + IVA",s:["ok","Presupuestada"],d:"En paralelo a los concursos o justo después.",t:"El cliente paga aparte el Impuesto de Transmisiones Patrimoniales (ITP)."},
 {n:"Oposición a demandas (2 años)",p:"700 € + IVA / demanda",s:["wait","Según lleguen"],d:"Durante los dos años siguientes nos oponemos a cada demanda que le llegue al cliente.",t:"Se factura por demanda: llevar un registro de las que entren."},
-{n:"Ley de Segunda Oportunidad",p:"3.500 € + IVA",s:["ok","Presupuestada"],d:"Pasados los dos años. Opción A para cerrar la deuda.",t:"Elegir entre esta opción y la reestructuración según la situación en ese momento."},
-{n:"Reestructuración de deuda",p:"Por definir",s:["no","Sin precio"],d:"Pasados los dos años. Opción B, alternativa a la Ley de Segunda Oportunidad.",t:"No se ha presupuestado."}
+{n:"A los dos años: una de estas dos vías",alt:[
+{n:"Ley de Segunda Oportunidad",p:"3.500 € + IVA",s:["ok","Presupuestada"],d:"Para cancelar las deudas que queden."},
+{n:"Reestructuración de deuda",p:"Por definir",s:["no","Sin precio"],d:"Para renegociar la deuda en lugar de cancelarla."}],t:"Se elige una u otra según la situación del cliente en ese momento."}
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("ruta").innerHTML=fases.map((f,i)=>`<li><div class="dot">${i+1}</div><div class="card"><div class="top"><h2>${esc(f.n)}</h2><span class="price">${esc(f.p)}</span></div><span class="tag ${f.s[0]}">${esc(f.s[1])}</span><p>${esc(f.d)}</p><div class="todo"><b>Nota:</b> ${esc(f.t)}</div></div></li>`).join("");
+const card=f=>`<div class="card"><div class="top"><h2>${esc(f.n)}</h2><span class="price">${esc(f.p)}</span></div><span class="tag ${f.s[0]}">${esc(f.s[1])}</span><p>${esc(f.d)}</p>${f.t?`<div class="todo"><b>Nota:</b> ${esc(f.t)}</div>`:""}</div>`;
+document.getElementById("ruta").innerHTML=fases.map((f,i)=>`<li><div class="dot">${i+1}</div>${f.alt?`<h2 class="fork">${esc(f.n)}</h2><div class="alts">${card(f.alt[0])}<span class="o">o</span>${card(f.alt[1])}</div><div class="todo"><b>Nota:</b> ${esc(f.t)}</div>`:card(f)}</li>`).join("");
 const pend=["Confirmar si los 5.000 € cubren los dos concursos o son por cada uno","Avisar al cliente de que el ITP de la newco patrimonial lo paga él","Registro de demandas recibidas y facturadas a 700 € + IVA","Presupuestar la reestructuración de deuda, si se elige esa vía","Fecha de revisión a los dos años: decidir entre LSO o reestructuración"];
 document.getElementById("pend").innerHTML=pend.map(x=>`<li>${esc(x)}</li>`).join("");
 }
